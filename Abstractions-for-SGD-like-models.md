@@ -2,7 +2,7 @@
 
 - Models are a function of a linear predictor `eta = X * B`.
 - Models of form `f(B) + g(B)` implemented as `f(eta) + g(B)`.
-  - updates occur element-wise as `f'(eta) * x[j]`
+  - updates occur element-wise as `B[j] -= f'(eta) * x[j]`
   - Ex: For derivative of `LinearRegression`, I want `-(y - eta)`, not `-(y - dot(x, B)) * x`
 - When I get a gradient, I only want it for `f(B)`, as I use prox operators for `g(B)`
 
