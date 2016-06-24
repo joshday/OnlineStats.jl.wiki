@@ -7,7 +7,7 @@
 - When I get a gradient, I only want it for `f(B)`, as I use prox operators for `g(B)`
 
 
-Possible abstraction (should live outside of OnlineStats).  Don't enforce anything on user.
+Possible abstraction (should live outside of OnlineStats).  Don't enforce anything on user.  I'm not too attached to the names.
 ```julia
 abstract OnlineAlgorithm
 type SGD <: OnlineAlgorithm end
@@ -22,8 +22,9 @@ end
 ...
 
 abstract LearnableTransformation
-type LinearRegression <: LearnableTransformation end
-type LogisticRegression <: LearnableTransformation end
+abstract LinearPredictor <: LearnableTransformation
+type LinearRegression <: LinearPredictor end
+type LogisticRegression <: LinearPredictor end
 ...
 ```
 
