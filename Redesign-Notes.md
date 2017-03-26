@@ -6,6 +6,8 @@
 - `fit!` updates sufficient statistics, not necessarily the parameter of interest
 - `value(o, nobs)` creates the parameter of interest
 
+However, most usage should be done through `Series`
+
 # Series
 Operations are centered around a new `Series` type, which manages the updates.
 ```julia
