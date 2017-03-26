@@ -1,0 +1,2 @@
+- `fit!` updates sufficient statistics, not necessarily the parameter of interest
+- `value(o, nobs)` creates the parameter of interest
