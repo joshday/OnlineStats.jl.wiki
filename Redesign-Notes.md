@@ -6,6 +6,29 @@
 - `fit!` updates sufficient statistics, not necessarily the parameter of interest
 - `value(o, nobs)` creates the parameter of interest
 
+# Series
+Operations are centered around a new `Series` type, which manages the updates.
+```julia
+mutable struct Series{I <: Input, W <: Weight, O <: Tuple} <: AbstractSeries
+    weight::W   # weight types are now immutable
+    stats::O    # Tuple of OnlineStats that have the same Input
+    nobs::Int
+    nups::Int
+    id::Symbol
+end
+```
+Usage:
+```julia
+o = Series(Mean(), Variance(), Moments(); weight = EqualWeight())
+o = Series(datavector, Mean(), Variance(); weight = EqualWeight())
+```
+
+# `MV` type
+Rather than have `Means`, `Variances`, etc. alongside `Mean`, `Variance`, I've introduced a new type to handle this:
+```julia
+means = MV(5, Mean())
+```
+
 # Code Deletion:
 this:
 ```julia
